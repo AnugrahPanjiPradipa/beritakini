@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link"; // 1. Import Link
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Navigation } from "swiper/modules";
 
@@ -60,6 +61,7 @@ const RecomNews = () => {
 
   return (
     <div className="mx-auto max-w-7xl p-4 py-10">
+      {/* Search Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
         <div className="border-l-4 border-blue-500 pl-3 rounded">
           <h2 className="text-2xl font-bold text-gray-800">
@@ -78,12 +80,7 @@ const RecomNews = () => {
             className="flex-1 h-full p-3 outline-none text-sm"
           />
           <div className="pr-4 text-gray-400">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="w-5 h-5"
-              stroke="currentColor"
-            >
+            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor">
               <path
                 d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
                 strokeWidth="2"
@@ -121,12 +118,11 @@ const RecomNews = () => {
             <SwiperSlide key={pageIndex}>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
                 {page.map((item) => (
-                  <a
-                    key={item.link}
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex flex-col gap-3"
+                  /* 2. Ganti tag <a> menjadi <Link> */
+                  <Link
+                    key={item.title}
+                    href={`/news/${encodeURIComponent(item.title)}`}
+                    className="group flex flex-col gap-3 cursor-pointer"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
                       <Image
@@ -155,7 +151,7 @@ const RecomNews = () => {
                         </span>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </SwiperSlide>
@@ -163,59 +159,35 @@ const RecomNews = () => {
         </Swiper>
       )}
 
-      <div className="flex flex-col md:flex-row items-center justify-between mt-10 gap-4 text-sm text-gray-500 pt-8 w-full">
-        {/* Sisi Kiri: Info Teks */}
+      {/* Footer Navigasi & Info */}
+      <div className="flex flex-col md:flex-row items-center justify-between mt-10 gap-4 text-sm text-gray-500 pt-8 w-full border-t border-gray-100">
         <div>
           Showing
           <span className="font-semibold text-gray-900 mx-1">
-            {activeIndex * 8 + 1} to{" "}
-            {Math.min((activeIndex + 1) * 8, recomNews.length)}
+            {filterBerita.length === 0 ? 0 : activeIndex * 8 + 1} to{" "}
+            {Math.min((activeIndex + 1) * 8, filterBerita.length)}
           </span>
           of
           <span className="font-semibold text-gray-900 mx-1">
-            {recomNews.length}
+            {filterBerita.length}
           </span>
           results
         </div>
 
-        {/* Sisi Kanan: Navigasi Angka & Tombol */}
         <div className="flex items-center gap-4">
-          {/* Tombol Previous */}
           <button className="prev-btn flex items-center gap-1 hover:text-blue-600 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M15 19l-7-7 7-7"
-              />
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
             </svg>
             Previous
           </button>
 
-          {/* Wadah Angka (Bullet) */}
           <div className="custom-pagination"></div>
 
-          {/* Tombol Next */}
           <button className="next-btn flex items-center gap-1 hover:text-blue-600 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
             Next
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 5l7 7-7 7"
-              />
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
             </svg>
           </button>
         </div>

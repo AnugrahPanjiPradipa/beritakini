@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link"; // Import Link untuk navigasi
 
 interface PopularNewsData {
   title: string;
@@ -46,11 +47,12 @@ const PopularNews = () => {
         <h2 className="text-xl font-bold text-gray-800">Berita Terkini</h2>
       </div>
 
-      {/* Perubahan di sini: Menggunakan grid untuk kontrol lebih baik di tablet (iPad) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-4 lg:divide-x divide-gray-200">
         {popularNews.map((item, index) => (
-          <div
+          /* Bungkus dengan Link menuju rute dinamis [title] */
+          <Link
             key={item.title}
+            href={`/news/${encodeURIComponent(item.title)}`}
             className={`flex flex-row gap-4 group cursor-pointer ${
               index !== 0 ? "lg:pl-4" : ""
             }`}
@@ -87,7 +89,7 @@ const PopularNews = () => {
                 </span>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
