@@ -15,14 +15,14 @@ const Ads = () => {
       id: 2,
       title: "Kunjungi Museum Brawijaya Sekarang!",
       desc: "Belajar sejarah perjuangan bangsa dengan cara yang seru.",
-      image: "/museum.jpeg",
+      image: "/Museum.jpeg",
       bgColor: "bg-orange-500",
     },
     {
       id: 3,
       title: "Kunjungi Kajoetangan Heritage Sekarang!",
       desc: "Jalan panjang dengan penuh estetika dan keramaian kota.",
-      image: "/kayutangan.jpeg",
+      image: "/Kayutangan.jpeg",
       bgColor: "bg-green-500",
     },
   ];
